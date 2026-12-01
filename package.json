@@ -1,0 +1,18 @@
+{
+  "name": "shipyard-fixture-nextjs",
+  "private": true,
+  "scripts": {
+    "build": "next build",
+    "start": "node check-start.js && next start -p ${PORT:-3000} -H 0.0.0.0"
+  },
+  "dependencies": {
+    "next": "^16",
+    "react": "^19",
+    "react-dom": "^19"
+  },
+  "devDependencies": {
+    "typescript": "^5",
+    "@types/node": "^24",
+    "@types/react": "^19"
+  }
+}
