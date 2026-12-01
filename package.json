@@ -1,0 +1,16 @@
+{
+  "name": "shipyard-fixture-express-ts",
+  "private": true,
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/server.js"
+  },
+  "dependencies": {
+    "express": "^5"
+  },
+  "devDependencies": {
+    "typescript": "^5",
+    "@types/express": "^5",
+    "@types/node": "^24"
+  }
+}
