@@ -8,19 +8,18 @@
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Route;
 
-function shipyard_greeting(): string
-{
-    return trim(file_get_contents(base_path('greeting.txt')));
-}
+// A closure, not a function: Laravel loads route files more than once
+// (config:cache does), and a second `function` declaration is fatal.
+$greeting = fn (): string => trim(file_get_contents(base_path('greeting.txt')));
 
-Route::get('/', function () {
-    if (str_starts_with(shipyard_greeting(), 'ERROR500')) {
+Route::get('/', function () use ($greeting) {
+    if (str_starts_with($greeting(), 'ERROR500')) {
         throw new RuntimeException('greeting.txt starts with ERROR500');
     }
 
-    return 'Laravel on Shipyard: '.shipyard_greeting();
+    return 'Laravel on Shipyard: '.$greeting();
 });
 
-Route::get('/greeting', fn () => response(shipyard_greeting(), 200, ['Content-Type' => 'text/plain']));
+Route::get('/greeting', fn () => response($greeting(), 200, ['Content-Type' => 'text/plain']));
 
 Route::get('/db', fn () => ['ok' => true, 'version' => DB::selectOne('select version() as v')->v]);
