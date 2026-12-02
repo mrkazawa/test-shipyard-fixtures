@@ -1,5 +1,5 @@
 """Shipyard fixture: a Gradio app (an AI demo's usual front), mounted on
-FastAPI at /ui and run with `python app.py`, which Railpack starts."""
+FastAPI at /ui and started by Railpack as `uvicorn main:app` (it sees FastAPI)."""
 
 import os
 
